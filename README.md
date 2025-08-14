@@ -1,19 +1,39 @@
 # IS211.P21_16
 
-## Hệ quản trị cơ sở dữ liệu phân tán CockroachDB - BTL2
+## Dự án Cơ sở dữ liệu phân tán
 
-Dự án này triển khai một hệ thống quản lý cơ sở dữ liệu phân tán để quản lý thông tin sinh viên đại học trên nhiều trường đại học. Hệ thống thể hiện các khái niệm về cơ sở dữ liệu phân tán bao gồm phân mảnh ngang và dọc, cơ chế sao chép và các thao tác CRUD.
+Kho lưu trữ này chứa các bài tập và thực hành cho môn học Cơ sở dữ liệu phân tán (IS211.P21_16). Bao gồm các script SQL, tài liệu và mã nguồn cho các bài tập và thí nghiệm liên quan đến cơ sở dữ liệu phân tán.
+
+## Cấu trúc dự án
+
+- **BTL1/**
+  - Chứa các script SQL và tài liệu cho bài tập lớn 1.
+  - `CN1.sql`, `CN2_user.sql`, `cn3_user.sql`: Các script chính cho các thành phần khác nhau.
+  - `insert_transaction_cn2_fixed_parts/`: Các script SQL phân chia cho việc chèn giao dịch.
+  - `transaction_cn1_valid_parts/`: Các script giao dịch hợp lệ và tài liệu cho CN1.
+  - `transaction_cn3_valid_latest_parts/`: Các script giao dịch hợp lệ mới nhất cho CN3.
+- **BTL2/**
+  - Chứa các script và mã nguồn cho bài tập lớn 2.
+  - `create_tables_insert_data.sql`: Script SQL tạo bảng và chèn dữ liệu.
+  - `requirements.txt`: Các thư viện Python cần thiết cho BTL2.
+  - `Connection/`, `CRUDoperations/`, `ReplicationMechanism/`, `RetrieveQueries/`: Các thư mục con cho xử lý kết nối, thao tác CRUD, cơ chế sao chép và truy vấn dữ liệu.
+
+
+## Hệ Thống Quản Lý Cơ Sở Dữ Liệu Phân Tán - BTL2
+
+Dự án này triển khai một hệ thống quản lý cơ sở dữ liệu phân tán NoSQL CockroachDB để quản lý thông tin sinh viên đại học trên nhiều trường đại học. Hệ thống thể hiện các khái niệm về cơ sở dữ liệu phân tán bao gồm phân mảnh ngang và dọc, cơ chế sao chép và các thao tác CRUD.
 
 ## Cấu Trúc Dự Án
 
 ```
 BTL2/
-├── Connection/           # Quản lý kết nối cơ sở dữ liệu
-├── CRUDoperations/      # Các thao tác Create, Read, Update, Delete
-├── ReplicationMechanism/# Triển khai sao chép cơ sở dữ liệu
-├── RetrieveQueries/     # Triển khai các truy vấn phức tạp
-├── create_tables_insert_data.sql  # Cấu trúc và dữ liệu mẫu
-└── requirements.txt     # Các gói Python cần thiết
+├── Connection/                     # Quản lý kết nối cơ sở dữ liệu
+├── CRUDoperations/                 # Các thao tác Create, Read, Update, Delete
+├── ReplicationMechanism/           # Triển khai sao chép cơ sở dữ liệu
+├── RetrieveQueries/                # Triển khai các truy vấn phức tạp
+├── create_tables_insert_data.sql   # Cấu trúc và dữ liệu mẫu
+├── NHOM16_BTL2.docx                # Tài liệu mô tả chi tiết về hệ thống
+└── requirements.txt                # Các gói Python cần thiết
 ```
 
 ## Cấu Trúc Cơ Sở Dữ Liệu
@@ -21,7 +41,7 @@ BTL2/
 Hệ thống sử dụng cơ sở dữ liệu phân tán với các bảng chính sau:
 
 1. **UNIVERSITY** (Phân Mảnh Ngang)
-   - Lưu trữ thông tin về các trường đại học (UIT, BKU)
+   - Lưu trữ thông tin về các trường đại học
    - Các trường chính: university_id, name, location, code
 
 2. **DEPARTMENT** (Phân Mảnh Ngang)
@@ -49,6 +69,7 @@ Hệ thống sử dụng cơ sở dữ liệu phân tán với các bảng chín
 - **Quản Lý Cơ Sở Dữ Liệu Phân Tán**
   - Phân mảnh ngang cho dữ liệu theo trường
   - Phân mảnh dọc cho thông tin sinh viên
+  - Sao chép dữ liệu giữa các node
 
 - **Các Thao Tác CRUD**
   - Thao tác tạo, đọc, cập nhật và xóa cho tất cả các đối tượng
@@ -76,18 +97,19 @@ Hệ thống sử dụng cơ sở dữ liệu phân tán với các bảng chín
    ```bash
    pip install -r requirements.txt
    ```
-3. Thiết lập cụm cơ sở dữ liệu CockroachDB cho mỗi máy.
-4. Chạy script SQL trong SQL SHELL của CockroachDB để tạo bảng và chèn dữ liệu mẫu trong create_tables_insert_data.sql.
-5. Chạy các file để minh họa các chức năng.
+3. Thiết lập cơ sở dữ liệu PostgreSQL cho mỗi node
+4. Chạy script SQL để tạo bảng và chèn dữ liệu mẫu:
+   ```bash
+   psql -U your_username -d your_database -f create_tables_insert_data.sql
+   ```
 
 ## Cách Sử Dụng
 
-1. Cấu hình kết nối cơ sở dữ liệu giữa 2 máy thực trong module Connection
+1. Cấu hình kết nối cơ sở dữ liệu trong module Connection
 2. Chạy các thao tác mong muốn từ các module tương ứng:
    - Các thao tác CRUD
    - Các thao tác sao chép
    - Các thao tác truy vấn
-   - Các thao tác minh họa cơ chế sao chép
 
 ## Chi Tiết Cấu Trúc Dự Án
 
@@ -119,6 +141,6 @@ Hệ thống sử dụng cơ sở dữ liệu phân tán với các bảng chín
 4. Push lên nhánh
 5. Tạo Pull Request
 
-## Giấy Phép
 
-Dự án này được cấp phép theo MIT License - xem file LICENSE để biết thêm chi tiết. 
+
+
